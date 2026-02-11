@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>E:\Personal\Work\Manufacturing Business Management\Deploys\19-11-2023(2)</_PublishTargetUrl>
+    <History>True|2023-11-19T08:22:32.3870429Z;</History>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,92 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <UserSecretsId>aspnet-Hishab360.Web-28EC2D2E-2EFD-472E-9485-E3C9231AAE57</UserSecretsId>
+    <CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
+    <AssemblyName>Hishab360.Web</AssemblyName>
+    <RootNamespace>Hishab360</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="DynamicModels\**" />
+    <Content Remove="DynamicModels\**" />
+    <EmbeddedResource Remove="DynamicModels\**" />
+    <None Remove="DynamicModels\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Migrations\20210930072416_v3.cs" />
+    <Compile Remove="Migrations\20210930072416_v3.Designer.cs" />
+    <Compile Remove="Migrations\20210930072539_v4.cs" />
+    <Compile Remove="Migrations\20210930072539_v4.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Views\Account\Login.cshtml" />
+    <None Include="wwwroot\theme\img\avataaars.svg" />
+    <None Include="wwwroot\theme\js\contact_me.js" />
+    <None Include="wwwroot\theme\js\contact_me.min.js" />
+    <None Include="wwwroot\theme\js\freelancer.js" />
+    <None Include="wwwroot\theme\js\freelancer.min.js" />
+    <None Include="wwwroot\theme\js\html2canvas.js" />
+    <None Include="wwwroot\theme\js\html2pdf.bundle.min.js" />
+    <None Include="wwwroot\theme\js\jqBootstrapValidation.js" />
+    <None Include="wwwroot\theme\js\jqBootstrapValidation.min.js" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.bundle.js" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.bundle.js.map" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.bundle.min.js" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.bundle.min.js.map" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.js" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.js.map" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.min.js" />
+    <None Include="wwwroot\theme\vendor\bootstrap\js\bootstrap.min.js.map" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-brands-400.svg" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-brands-400.woff2" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-regular-400.svg" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-regular-400.woff2" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-solid-900.svg" />
+    <None Include="wwwroot\theme\vendor\fontawesome-free\webfonts\fa-solid-900.woff2" />
+    <None Include="wwwroot\theme\vendor\jquery-easing\jquery.easing.compatibility.js" />
+    <None Include="wwwroot\theme\vendor\jquery-easing\jquery.easing.js" />
+    <None Include="wwwroot\theme\vendor\jquery-easing\jquery.easing.min.js" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.js" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.min.js" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.min.map" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.slim.js" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.slim.min.js" />
+    <None Include="wwwroot\theme\vendor\jquery\jquery.slim.min.map" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EASendMail" Version="7.9.2.6" />
+    <PackageReference Include="Humanizer" Version="2.14.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="3.1.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="3.1.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.18" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.18">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="3.1.15" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
+    <PackageReference Include="NETCore.MailKit" Version="2.1.0" />
+    <PackageReference Include="Serilog.Extensions.Logging.File" Version="2.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+    <Folder Include="Utility\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hishab360.DAL\Hishab360.DAL.csproj" />
+    <ProjectReference Include="..\Hishab360.DTO\Hishab360.DTO.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="wwwroot\build\config\postcss.config.js" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,59 @@
+﻿@model Hishab360.DTO.Entity.Item_Entity
+@{
+    ViewData["Title"] = "Item Details";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<br />
+<div class="container mt-4" id="item-details">
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-header bg-primary text-white py-2 d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">Item Details</h6>
+            <div class="float-right">
+                <a asp-action="Index" class="btn btn-sm btn-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">Basic Information</h6>
+                    <hr />
+                    <p><strong>Name:</strong> @Model.name</p>
+                    <p><strong>Category:</strong> @Model.category</p>
+                    <p><strong>Description:</strong> @Model.description</p>
+                    <p><strong>Unit of Measure:</strong> @Model.unit_of_measure</p>
+                    <p><strong>Warranty (Months):</strong> @Model.warranty_months</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">Pricing & Stock</h6>
+                    <hr />
+                    <p><strong>Purchase Price:</strong> @Model.purchase_price @Model.currency</p>
+                    <p><strong>Sales Price:</strong> @Model.sales_price @Model.currency</p>
+                    <p><strong>Stock Quantity:</strong> @Model.stock_quantity</p>
+                    <p><strong>Reorder Point:</strong> @Model.reorder_point</p>
+                    <p><strong>Bin Location:</strong> @Model.bin</p>
+                </div>
+            </div>
+
+            <h6 class="text-muted">Store Information</h6>
+            <hr />
+            <div class="row">
+                
+                <div class="col-md-6">
+                    <p><strong>Store Name:</strong> @Model.Store?.store_name</p>
+                    <p><strong>Location:</strong> @Model.Store?.location</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Rake/Bin:</strong> @Model.bin</p>
+                    <p><strong>Reorder Point:</strong> @Model.reorder_point</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+}

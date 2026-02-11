@@ -1,0 +1,308 @@
+﻿@model IEnumerable<Hishab360.DTO.Entity.Employee_Entity>
+@{
+    ViewData["Title"] = "Employee Management";
+    ViewData["Caption"] = "Employee Management";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<style>
+    .form-control {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.35rem;
+        height: 28px;
+    }
+
+    .form-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.2rem;
+        font-weight: 600;
+    }
+
+    .table td, .table th {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+
+    .dataTables_filter input {
+        height: 30px;
+        font-size: 0.8rem;
+    }
+</style>
+
+<br />
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post" asp-action="Index" class="mb-3">
+                <input type="hidden" id="id" name="id" />
+                <div class="row">
+                    <div class="col-md-2" id="general1">
+                        <label class="form-label">Employee No.</label>
+                        <input name="employee_no" id="employee_no" class="form-control" required />
+                    </div>
+                    <div class="col-md-2" id="general2">
+                        <label class="form-label">Name</label>
+                        <input name="name" id="name" class="form-control" required />
+                    </div>
+                    <div class="col-md-3" id="general3">
+                        <label class="form-label">Designation</label>
+                        <input name="designation" id="designation" class="form-control" required />
+                    </div>
+                    <div class="col-md-3" id="general4">
+                        <label class="form-label">Department</label>
+                        <input name="department" id="department" class="form-control" />
+                    </div>
+                    <div class="col-md-2" id="general5">
+                        <label class="form-label">Father</label>
+                        <input name="father" id="father" class="form-control" />
+                    </div>
+                    <div class="col-md-2" id="general6">
+                        <label class="form-label">NID No.</label>
+                        <input name="nid" id="nid" class="form-control" />
+                    </div>
+                    <div class="col-md-2" id="general7">
+                        <label class="form-label">Phone</label>
+                        <input name="phone" id="phone" class="form-control" />
+                    </div>
+                    <div class="col-md-2" id="general8">
+                        <label class="form-label">Address</label>
+                        <input name="address" id="address" class="form-control" />
+                    </div>
+                    <div class="col-md-2" id="general9">
+                        <label for="salary" class="form-label">Monthly Salary</label>
+                        <input type="number" id="salary" name="salary" class="form-control" step="0.001" min="1" value="0" required />
+                    </div>
+                    <div class="col-md-2" id="payment1">
+                        <label for="salary" class="form-label">Current Month Attend Days</label>
+                        <input type="number" id="attend" name="attend" class="form-control" step="0" value="0" />
+                    </div>
+                    <div class="col-md-2" id="payment2">
+                        <label for="salary" class="form-label">Current Month Payable</label>
+                        <input type="number" id="payable" name="payable" class="form-control" step="0.001" value="0" />
+                    </div>
+                    <div class="col-md-2" id="advance1">
+                        <label for="salary" class="form-label">Current Month Advance Paid</label>
+                        <input type="number" id="paid" name="paid" class="form-control" step="0.001" value="0" />
+                    </div>
+                    <div class="col-md-2" hidden>
+                        <label class="form-label">Request Type</label>
+                        <input name="requestType" id="requestType" class="form-control" value="new" required />
+                    </div>
+                    <div class="col-md-2" id="general10">
+                        <label for="status" class="form-label">Status</label>
+                        <select name="status" id="status" class="form-select form-select-sm form-control" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Notes</label>
+                        <input name="notes" id="notes" class="form-control" />
+                    </div>
+                    <div class="col-md-3 text-end d-flex align-items-end justify-content-end mt-2">
+                        <button type="submit" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i> Add / Update</button>
+                    </div>
+                </div>
+            </form>
+
+            <hr />
+
+            <table id="empTable" class="table table-bordered table-striped">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Emploee No.</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Salary</th>
+                        <th>Attend Days(CM)</th>
+                        <th>Payable Amount(CM)</th>
+                        <th>Advance Paid(CM)</th>
+                        <th>Last Salary Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr data-id="@c.id"
+                            data-employee_no="@c.employee_no"
+                            data-name="@c.name"
+                            data-designation="@c.designation"
+                            data-department="@c.department"
+                            data-father="@c.father"
+                            data-nid="@c.nid"
+                            data-phone="@c.phone"
+                            data-address="@c.address"
+                            data-salary="@c.salary"
+                            data-attend="@c.attend"
+                            data-payable="@c.payable"
+                            data-paid="@c.paid"
+                            data-last_salary_date="@c.last_salary_date"
+                            data-status="@c.status"
+                            data-notes="@c.notes">
+                            <td>@c.employee_no</td>
+                            <td>@c.name</td>
+                            <td>@c.designation</td>
+                            <td>@c.salary</td>
+                            <td>@c.attend</td>
+                            <td>@c.payable</td>
+                            <td>@c.paid</td>
+                            <td>@c.last_salary_date</td>
+                            <td>@c.status</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="#" class="btn btn-sm btn-outline-warning edit-btn">
+                                        <i class="fa fa-edit me-1"></i> Edit
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-info advance-btn">
+                                        <i class="fa fa-money-bill-alt me-1"></i> Advance
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-danger payment-btn" data-id="@c.id">
+                                        <i class="fa fa-money-bill-wave me-1"></i> Payment
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#empTable').DataTable({
+                pageLength: 10,
+                lengthChange: false,
+                language: {
+                    search: '',
+                    searchPlaceholder: 'Search Employee...'
+                }
+               
+            });
+                // ফিল্ড হাইড
+            $("#payment1").hide();
+            $("#payment2").hide();
+            $("#advance1").hide();
+            // Edit
+            $('#empTable').on('click', '.edit-btn', function () {
+                const row = $(this).closest('tr');
+                $("#general1").show();
+                $("#general2").show();
+                $("#general3").show();
+                $("#general4").show();
+                $("#general5").show();
+                $("#general6").show();
+                $("#general7").show();
+                $("#general8").show();
+                $("#general9").show();
+                $("#general10").show();
+                $("#payment1").hide();
+                $("#payment2").hide();
+                $("#advance1").hide();
+
+                $('#id').val(row.data('id'));
+                $('#employee_no').val(row.data('employee_no'));
+                $('#name').val(row.data('name'));
+                $('#designation').val(row.data('designation'));
+                $('#department').val(row.data('department'));
+                $('#father').val(row.data('father'));
+                $('#nid').val(row.data('nid'));
+                $('#phone').val(row.data('phone'));
+                $('#address').val(row.data('address'));
+                $('#salary').val(row.data('salary'));
+                $('#attend').val(0);
+                $('#payable').val(0);
+                $('#paid').val(row.data('paid'));
+                $('#status').val(row.data('status'));
+                $('#notes').val(row.data('notes'));
+                $('#requestType').val('update');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            $('#empTable').on('click', '.advance-btn', function () {
+                const row = $(this).closest('tr');
+                $("#general1").hide();
+                $("#general2").hide();
+                $("#general3").hide();
+                $("#general4").hide();
+                $("#general5").hide();
+                $("#general6").hide();
+                $("#general7").hide();
+                $("#general8").hide();
+                $("#general9").hide();
+                $("#general10").hide();
+                $("#payment1").hide();
+                $("#payment2").hide();
+                $("#advance1").show();
+
+                $('#id').val(row.data('id'));
+                $('#employee_no').val(row.data('employee_no'));
+                $('#name').val(row.data('name'));
+                $('#designation').val(row.data('designation'));
+                $('#department').val(row.data('department'));
+                $('#father').val(row.data('father'));
+                $('#nid').val(row.data('nid'));
+                $('#phone').val(row.data('phone'));
+                $('#address').val(row.data('address'));
+                $('#salary').val(row.data('salary'));
+                $('#attend').val(0);
+                $('#payable').val(0);
+                $('#paid').val(0);
+                $('#status').val(row.data('status'));
+                $('#notes').val(row.data('notes'));
+                $('#requestType').val('advance');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            $('#empTable').on('click', '.payment-btn', function () {
+                const row = $(this).closest('tr');
+                $("#general1").hide();
+                $("#general2").hide();
+                $("#general3").hide();
+                $("#general4").hide();
+                $("#general5").hide();
+                $("#general6").hide();
+                $("#general7").hide();
+                $("#general8").hide();
+                $("#general9").hide();
+                $("#general10").hide();
+                $("#payment1").show();
+                $("#payment2").show();
+                $("#advance1").hide();
+
+                $('#id').val(row.data('id'));
+                $('#customerId').val(row.data('id'));
+                $('#employee_no').val(row.data('employee_no'));
+                $('#name').val(row.data('name'));
+                $('#designation').val(row.data('designation'));
+                $('#department').val(row.data('department'));
+                $('#father').val(row.data('father'));
+                $('#nid').val(row.data('nid'));
+                $('#phone').val(row.data('phone'));
+                $('#address').val(row.data('address'));
+                $('#salary').val(row.data('salary'));
+                $('#attend').val(0);
+                $('#payable').val(0);
+                $('#paid').val(0);
+                $('#status').val(row.data('status'));
+                $('#notes').val(row.data('notes'));
+                $('#requestType').val('payment');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+}

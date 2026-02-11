@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>E:\Personal\Work\SMESS\Deployments\Vata</_PublishTargetUrl>
+    <History>True|2025-09-03T11:26:20.5174756Z||;True|2025-08-06T12:25:18.3198365+06:00||;True|2025-08-02T12:53:23.6701254+06:00||;True|2025-08-01T18:18:35.7052722+06:00||;True|2025-07-29T03:07:32.3567181+06:00||;True|2025-07-26T03:23:48.2251348+06:00||;True|2025-07-26T02:55:40.4453692+06:00||;True|2023-11-19T14:12:12.6281801+06:00||;True|2023-11-08T18:33:11.4123741+06:00||;True|2023-11-08T18:30:21.7027506+06:00||;True|2023-10-05T00:03:52.7798312+06:00||;True|2023-09-08T21:46:03.4151540+06:00||;True|2023-09-07T17:09:24.2948964+06:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="DefaultConnection">
+      <Value>server=smesoftsolutions.com%3bdatabase=vata_hishab360%3buser id=vata_hishab360%3bpassword=vata%40hishab360%3b</Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+</Project>

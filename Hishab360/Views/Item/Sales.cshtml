@@ -1,0 +1,357 @@
+﻿@model Hishab360.DTO.Entity.Item_Entity
+@{
+    ViewData["Title"] = "Singel Item Sales";
+    ViewData["Caption"] = "Singel Item Sales";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<!-- Select2 Default + Bootstrap Theme -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/ttskch/select2-bootstrap4-theme@1.6.2/dist/select2-bootstrap4.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background-color: #f8fafc;
+        font-family: 'Inter', sans-serif;
+        color: #343a40;
+    }
+
+    .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
+        background: #fff;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            box-shadow: 0 14px 30px rgb(0 0 0 / 0.12);
+        }
+
+    .card-header {
+        background: linear-gradient(90deg, #4f6ef7, #0d6efd);
+        color: #fff;
+        font-weight: 500;
+        font-size: 1rem;
+        border-radius: 16px 16px 0 0;
+        padding: 1.1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        user-select: none;
+        box-shadow: inset 0 -3px 8px rgb(0 0 0 / 0.15);
+    }
+
+    .form-control, .form-select, .select2-selection {
+        font-size: 0.8rem;
+        border-radius: 8px;
+        height: 3   2px !important;
+        padding: 4px 10px;
+        border: 1.8px solid #ced4da;
+        margin-bottom: 6px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #495057;
+        margin-bottom: 4px;
+    }
+
+    .purchase-details-small {
+        font-size: 0.75rem;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        .purchase-details-small th, .purchase-details-small td {
+            padding: 4px 6px;
+            vertical-align: middle;
+            border: 1px solid #dee2e6;
+        }
+
+        .purchase-details-small th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.5rem 1.4rem;
+        box-shadow: 0 3px 10px rgb(79 110 247 / 0.35);
+    }
+
+    .btn-primary {
+        background-color: #4f6ef7;
+        border-color: #4f6ef7;
+    }
+
+        .btn-primary:hover {
+            background-color: #3754e0;
+            border-color: #3754e0;
+        }
+    /* Select2 single dropdown styling fix */
+    .select2-container .select2-selection--single {
+        height: calc(2.25rem + 2px) !important; /* Bootstrap default height */
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.375rem;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+    }
+
+    /* Selected text vertical align fix */
+    .select2-container .select2-selection__rendered {
+        line-height: 1.5 !important;
+        padding-left: 0 !important;
+    }
+
+    /* Remove extra border from focused state */
+    .select2-container--default .select2-selection--single:focus,
+    .select2-container--default .select2-selection--single:active {
+        border-color: #86b7fe !important;
+        box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25) !important;
+        outline: 0;
+    }
+
+    /* Dropdown arrow position fix */
+    .select2-container .select2-selection__arrow {
+        height: 100% !important;
+    }
+
+</style>
+<br />
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Sales">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="row g-4">
+                    <!-- Left Column -->
+                    <div class="col-lg-12">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Sales No.</label>
+                                <input name="SalesNo" id="salesNo" class="form-control form-control-sm" required />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Sales Date</label>
+                                <input type="date" name="SalesDate" id="salesDate" class="form-control form-control-sm" required />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Customer Phone</label>
+                                <input name="customerPhone" id="customerPhone" class="form-control form-control-sm" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Customer Details:</label>
+                                <textarea name="customerDetails" id="customerDetails" class="form-control form-control-sm" rows="3" placeholder="Name: &#10;Address: &#10;NID: &#10;Father: "></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Remarks</label>
+                                <textarea name="Notes" id="notes" class="form-control form-control-sm" rows="3" placeholder="SL. No.&#10;i. ...&#10;ii. ...&#10;iii. ...&#10;iv. ..."></textarea>
+                            </div>
+                            <div class="col-md-4" hidden>
+                                <label class="form-label">Item Id</label>
+                                <input type="number" value="@Model.id" class="form-control form-control-sm" name="itemId" id="itemId" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Item Name</label>
+                                <input type="text" value="@Model.name" class="form-control form-control-sm" readonly name="itemName" id="itemName" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Unit Price</label>
+                                <input type="number" step="0.001" value="@Model.sales_price" class="form-control form-control-sm" name="itemUnitPrice" id="itemUnitPrice" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Quantity</label>
+                                <input type="number" step="0" value="0" class="form-control form-control-sm" name="itemQuantity" id="itemQuantity" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Amount</label>
+                                <input type="number" value="0" readonly step="0.001" name="TotalAmount" id="totalAmount" class="form-control form-control-sm" required />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Discount Amount</label>
+                                <input type="number" value="0" step="0.001" name="DiscountAmount" id="discountAmount" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Down Payment</label>
+                                <input type="number" value="0" step="0.001" name="paid_amount" id="paid_amount" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Total Due</label>
+                                <input type="number" value="0" step="0.001" name="due_amount" id="due_amount" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-3" hidden>
+                                <label class="form-label">Final Amount</label>
+                                <input type="number" value="0" readonly step="0.001" name="FinalAmount" id="finalAmount" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Payment Type</label>
+                                <select name="PaymentType" id="paymentType" class="form-control form-control-sm form-select-sm" required>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Due">Due</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Buttons at bottom center -->
+                        <div class="mt-5 d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save me-2"></i> Save
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fa fa-times me-2"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <br />
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        function calculateTotals() {
+             var itemUnitPrice = parseFloat($('#itemUnitPrice').val()) || 0;
+             var itemQuantity = parseInt($('#itemQuantity').val()) || 0;
+             var totalAmount = itemUnitPrice * itemQuantity;
+            
+             $('#totalAmount').val(totalAmount.toFixed(3));
+
+            // Get discount and commission
+            var discount = parseFloat($('#discountAmount').val()) || 0;
+            var commission = parseFloat($('#commissionAmount').val()) || 0;
+            var paid = parseFloat($('#paid_amount').val()) || 0;
+
+            var finalAmount = totalAmount - discount - commission;
+            var due = (totalAmount - discount) - paid;
+            $('#finalAmount').val(finalAmount.toFixed(3));
+            $('#due_amount').val(due.toFixed(3));
+        }
+        function recalcEMI() {
+            var installments = parseInt($('#emi_installment_no').val()) || 0;
+            var due = parseFloat($('#due_amount').val()) || 0;
+
+            if (installments > 0) {
+                var emi = due / installments;
+                $('#emi_amount').val(emi.toFixed(3));
+            } else {
+                $('#emi_amount').val(0);
+            }
+        }
+
+        $(document).ready(function () {
+                // Payment type change event
+            $('#paymentType').on('change', function () {
+                if ($(this).val() === "EMI") {
+                    $('#emi_installment_no').closest('.col-md-3').show();
+                    $('#emi_amount').closest('.col-md-3').show();
+                } else {
+                    $('#emi_installment_no').closest('.col-md-3').hide();
+                    $('#emi_amount').closest('.col-md-3').hide();
+
+                    // Reset values when not EMI
+                    $('#emi_installment_no').val(0);
+                    $('#emi_amount').val(0);
+                }
+            }).trigger('change'); // run on page load also
+
+            // When No. of Installment changes → calculate EMI
+            $('#emi_installment_no').on('input', recalcEMI);
+
+
+           $('#customerPhone').on('blur', function () {
+                var phone = $(this).val().trim();
+                if (!phone) return;
+
+                $.ajax({
+                    url: '/DailySales/GetCustomerByPhone',
+                    type: 'GET',
+                    data: { phone: phone },
+                    success: function (res) {
+                        if (res.success) {
+                            $('#customerDetails').val(
+                                `${res.data.details || ''}`
+                            );
+                        } else {
+                            $('#customerDetails').val(res.message);
+                        }
+                    },
+                    error: function () {
+                        $('#customerDetails').val("Error fetching customer data.");
+                    }
+                });
+            });
+            $('#agentPhone').on('blur', function () {
+                var phone = $(this).val().trim();
+                if (!phone) return;
+
+                $.ajax({
+                    url: '/DailySales/GetAgentByPhone',
+                    type: 'GET',
+                    data: { phone: phone },
+                    success: function (res) {
+                        if (res.success) {
+                            $('#agentDetails').val(
+                                `${res.data.details || ''}`
+                            );
+                        } else {
+                            $('#agentDetails').val(res.message);
+                        }
+                    },
+                    error: function () {
+                        $('#agentDetails').val("Error fetching customer data.");
+                    }
+                });
+            });
+            $('#discountAmount, #commissionAmount, #paid_amount, #itemQuantity').on('input', function () {
+                calculateTotals(); // << Add this line
+                // if EMI type, recalc EMI
+                    if ($('#paymentType').val() === "EMI") {
+                        recalcEMI(); // ✅ directly call function instead of trigger
+                    }
+            });
+        });
+    </script>
+    <script>
+        // Run when page loads
+        window.addEventListener('DOMContentLoaded', (event) => {
+          const salesNoInput = document.getElementById('salesNo');
+          if (salesNoInput) {
+            const now = new Date();
+
+            // Format components with leading zeros
+            const year = now.getFullYear().toString();
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const day = now.getDate().toString().padStart(2, '0');
+            const hour = now.getHours().toString().padStart(2, '0');
+            const minute = now.getMinutes().toString().padStart(2, '0');
+            const second = now.getSeconds().toString().padStart(2, '0');
+
+            // Combine to form SalesNo: e.g. 20250801/153045
+            const salesNo = `S-${year}${month}${day}/${hour}${minute}${second}`;
+
+            salesNoInput.value = salesNo;
+          }
+        });
+    </script>
+}

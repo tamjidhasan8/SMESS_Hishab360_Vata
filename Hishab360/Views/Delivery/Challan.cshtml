@@ -1,0 +1,326 @@
+﻿@{
+    ViewData["Title"] = "Delivery Challans";
+    ViewData["Caption"] = "Delivery Challans";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+            color: #343a40;
+            padding: 20px;
+        }
+
+        .challan-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative; /* for watermarks if needed */
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+        }
+
+        .company-info {
+            line-height: 1.4;
+        }
+
+        .company-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4f6ef7;
+        }
+
+        .challan-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #0d6efd;
+            text-align: right;
+        }
+
+        .details-table {
+            width: 100%;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .details-table td {
+            padding: 6px;
+        }
+
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .item-table th, .item-table td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .item-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .total-table {
+            width: 50%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .total-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+        }
+
+        .total-table .label {
+            font-weight: 600;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 50px;
+            border-top: 2px dashed #adb5bd;
+        }
+
+        .signature-box {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signature-line {
+            width: 150px;
+            height: 1px;
+            background: #000;
+            margin-bottom: 5px;
+        }
+        
+        .remarks {
+            font-size: 14px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .btn-custom {
+            background-color: #4f6ef7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        .btn-custom:hover {
+            background-color: #3754e0;
+        }
+
+        .media print {
+            body {
+                background: #fff;
+                margin: 0;
+            }
+            .challan-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            .button-group, .challan-container {
+                display: none;
+            }
+            .page {
+                size: A4;
+                margin: 1cm;
+            }
+        }
+    </style>
+<br />
+
+    <!-- Print/Download buttons - Hide on print -->
+    <div class="button-group d-print-none mb-4">
+        <a href="#" class="btn btn-primary btn-custom me-2" onclick="window.print()">
+            <i class="fa fa-print me-2"></i> Print
+        </a>
+        <a href="#" class="btn btn-success btn-custom" id="downloadPdfBtn">
+            <i class="fa fa-download me-2"></i> Download PDF
+        </a>
+    </div>
+
+    <!-- Challan Content to be printed/downloaded -->
+    <div class="challan-container" id="challanContent">
+        <div class="header-section">
+            <div class="company-info">
+                <div class="company-name">Your Company Name</div>
+                <div class="company-address">Company Address, City, Country</div>
+                <div class="company-phone">Phone: 01xxxxxxxxx</div>
+            </div>
+            <div class="challan-info">
+                <div class="challan-title">Delivery Challan</div>
+                <div class="text-end">Challan No: <b>{{delivery_no}}</b></div>
+                <div class="text-end">Date: <b>{{delivery_date}}</b></div>
+            </div>
+        </div>
+
+        <div class="customer-info mb-4">
+            <h5 style="font-weight: 600; color: #495057;">Customer Information</h5>
+            <div class="details-table">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>Name: <b>{{Customer.details}}</b></td>
+                        </tr>
+                        <tr>
+                            <td>Phone: <b>{{Customer.phone}}</b></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Product Name</th>
+                    <th>Unit of Measure</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example Row - Replace with dynamic data -->
+                <tr>
+                    <td>1</td>
+                    <td>{{item_name}}</td>
+                    <td>{{uom}}</td>
+                    <td>{{unit_price}}</td>
+                    <td>{{quantity}}</td>
+                    <td>{{amount}}</td>
+                </tr>
+                <!-- End of Example Row -->
+            </tbody>
+        </table>
+
+        <div class="total-section">
+            <table class="total-table">
+                <tbody>
+                    <tr>
+                        <td class="label">Total Amount:</td>
+                        <td style="text-align: right;">{{amount}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Car Rent:</td>
+                        <td style="text-align: right;">{{gari_vara}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Net Amount:</td>
+                        <td style="text-align: right; font-weight: 600;">{{net_amount}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Car Expense:</td>
+                        <td style="text-align: right;">{{gari_khoroch}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Car Income:</td>
+                        <td style="text-align: right; font-weight: 600;">{{gari_income}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="remarks">
+            <h6 style="font-weight: 600;">Remarks:</h6>
+            <p>{{remarks}}</p>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                Receiver's Signature
+            </div>
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                Deliverer's Signature
+            </div>
+        </div>
+    </div>
+
+<br />
+@section Scripts {
+
+    <!-- jsPDF and html2canvas for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // JS code for downloading PDF
+        document.getElementById('downloadPdfBtn').addEventListener('click', function() {
+            const { jsPDF } = window.jspdf;
+            const element = document.getElementById('challanContent');
+            const buttonGroup = document.querySelector('.button-group');
+
+            // Print button group hide before pdf generation
+            buttonGroup.style.display = 'none';
+
+            // Use a higher scale for better resolution
+            html2canvas(element, { scale: 2 }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save('Delivery_Challan.pdf');
+
+                // Show button group again
+                buttonGroup.style.display = 'flex';
+            });
+        });
+    </script>
+}

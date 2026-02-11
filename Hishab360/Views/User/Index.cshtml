@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Hishab360.DTO.Entity.User>
+
+@{
+    ViewData["Title"] = "User List";
+    ViewData["Caption"] = "User List";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<style>
+    .FilterStuff > div {
+        float: none;
+    }
+
+    .dataTables_wrapper.FilterStuff.dataTables_filter {
+        float: right;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <a class="btn btn-success" asp-action="Create"><i class="fa fa-plus"></i> Add User</a>
+                <p id="saveSuccess" class="float-right text-success"></p>
+                <p id="editSuccess" class="float-right text-primary"></p>
+                <p id="deleteSuccess" class="float-right text-danger"></p>
+            </div>
+            <div class="card-body">
+                <div class="dataTables_wrapper dt-bootstrap4">
+                    <div class="col-sm-12">
+                        <table id="mytable" class="table table-bordered table-striped dataTable dtr-inline">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>User Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td>@item.UserName</td>
+                                        <td>@item.Email</td>
+                                        <td>@item.Role</td>
+                                        <td>
+                                            <div class="d-flex gap-2 flex-wrap">
+                                                
+                                                <a asp-action="ChangePassword" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">
+                                                    <i class="fa fa-key"></i> Change Password
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#mytable').DataTable({
+                language: { search: '', searchPlaceholder: "Search..." },
+                dom: '<"ButtonStuff"B><"FilterStuff"f>t<"bottom"p><"Bfrtip">'
+            });
+        });
+    </script>
+}

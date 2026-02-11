@@ -1,0 +1,460 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\storewiseitems_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\salespayments_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\delivery_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\order_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\dailymaterialusage_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\purchase_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\item_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\season_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\supplier_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\customer_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\purchaseitem_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\productionexpensepayment_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\productionexpense_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\productioncollection_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\productconverthistory_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\hajiraexpense_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\govtexpense_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\employee_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\dailyexpense_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360.dto\\entity\\company_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\views\\report\\reportresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\report\\reportresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\views\\report\\seasonwisepurchasereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\report\\seasonwisepurchasereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\views\\report\\seasonwisepurchasefilter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\report\\seasonwisepurchasefilter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\views\\report\\filter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\report\\filter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_vata\\hishab360\\views\\shared\\_mainlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\shared\\_mainlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Item_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Item_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Item_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Item_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Item_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:59.241Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Purchase_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Purchase_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Purchase_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Purchase_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Purchase_Entity.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T11:34:31.851Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DailyMaterialUsage_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\DailyMaterialUsage_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\DailyMaterialUsage_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\DailyMaterialUsage_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\DailyMaterialUsage_Entity.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACsAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:12.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Order_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Order_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Order_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Order_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Order_Entity.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAACcAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:49:09.397Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Delivery_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Delivery_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Delivery_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Delivery_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Delivery_Entity.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAACwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:25.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SalesPayments_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\SalesPayments_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\SalesPayments_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\SalesPayments_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\SalesPayments_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAkwBwAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:50:30.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StoreWiseItems_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\StoreWiseItems_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\StoreWiseItems_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\StoreWiseItems_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\StoreWiseItems_Entity.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAACoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:50:56.697Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ReportController.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Controllers\\ReportController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReportController.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Controllers\\ReportController.cs",
+              "RelativeToolTip": "Controllers\\ReportController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T19:40:32.073Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Season_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Season_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Season_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Season_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Season_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:50:40.819Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Supplier_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Supplier_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Supplier_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Supplier_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Supplier_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:51:04.651Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Customer_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Customer_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Customer_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Customer_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Customer_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:47:51.677Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PurchaseItem_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\PurchaseItem_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\PurchaseItem_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\PurchaseItem_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\PurchaseItem_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:50:22.241Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ProductionExpensePayment_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionExpensePayment_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\ProductionExpensePayment_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionExpensePayment_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\ProductionExpensePayment_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:49:48.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ProductionCollection_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionCollection_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\ProductionCollection_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionCollection_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\ProductionCollection_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:49:29.218Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProductConvertHistory_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductConvertHistory_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\ProductConvertHistory_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductConvertHistory_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\ProductConvertHistory_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:49:18.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "HajiraExpense_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\HajiraExpense_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\HajiraExpense_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\HajiraExpense_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\HajiraExpense_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:51.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GovtExpense_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\GovtExpense_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\GovtExpense_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\GovtExpense_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\GovtExpense_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:41.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Employee_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Employee_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Employee_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Employee_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Employee_Entity.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:33.648Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ProductionExpense_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionExpense_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\ProductionExpense_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\ProductionExpense_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\ProductionExpense_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T10:36:23.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DailyExpense_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\DailyExpense_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\DailyExpense_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\DailyExpense_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\DailyExpense_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:48:02.536Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Company_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Company_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\Company_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360.DTO\\Entity\\Company_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\Company_Entity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:47:49.882Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAYwB8AAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-14T06:40:19.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "SeasonWisePurchaseReport.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\SeasonWisePurchaseReport.cshtml",
+              "RelativeDocumentMoniker": "Views\\Report\\SeasonWisePurchaseReport.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\SeasonWisePurchaseReport.cshtml",
+              "RelativeToolTip": "Views\\Report\\SeasonWisePurchaseReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-13T11:33:03.586Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "SeasonWisePurchaseFilter.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\SeasonWisePurchaseFilter.cshtml",
+              "RelativeDocumentMoniker": "Views\\Report\\SeasonWisePurchaseFilter.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\SeasonWisePurchaseFilter.cshtml",
+              "RelativeToolTip": "Views\\Report\\SeasonWisePurchaseFilter.cshtml",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAwwKsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-13T11:30:57.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ReportResult.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\ReportResult.cshtml",
+              "RelativeDocumentMoniker": "Views\\Report\\ReportResult.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\ReportResult.cshtml",
+              "RelativeToolTip": "Views\\Report\\ReportResult.cshtml",
+              "ViewState": "AgIAAM4AAAAAAAAAAAAwwPYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-13T10:39:53.873Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Filter.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\Filter.cshtml",
+              "RelativeDocumentMoniker": "Views\\Report\\Filter.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Report\\Filter.cshtml",
+              "RelativeToolTip": "Views\\Report\\Filter.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAuwFUAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-13T10:38:49.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "_MainLayout.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Shared\\_MainLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_MainLayout.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Vata\\Hishab360\\Views\\Shared\\_MainLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_MainLayout.cshtml",
+              "ViewState": "AgIAAB0BAAAAAAAAAAAUwDoBAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-13T10:30:39.519Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

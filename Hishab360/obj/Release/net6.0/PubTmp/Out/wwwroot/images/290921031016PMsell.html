@@ -1,0 +1,449 @@
+{if $msg}
+<div class="alert alert-{if $msg.type eq "success"}success{else}danger{/if} alert-dismissable">
+   <i class="fa fa-check"></i>
+   <button type="button" class="close" data-dismiss="alert" aria-hidden="true">x</button>
+   <b>Alert!</b> {$msg.msg}
+</div>
+{/if}
+
+
+
+
+
+{if $cmd eq 'edit' or $cmd eq 'new' }
+{if $permission.update || $permission.create}
+
+<div class="row">
+   <!-- left column -->
+   <div class="col-md-12">
+      <!-- general form elements -->
+      <div class="box box-primary">
+         <div class="box-header">
+
+
+            <div class="pull-right box-tools">
+               <div class="btn-group">
+
+                  <button class="btn btn-sm btn-success" onclick="location.assign('{$SCRIPT_NAME}?cmd=edit');"><i class="fa fa-plus"></i> Add New</button>
+                  <button class="btn btn-warning btn-sm" onclick="location.assign('{$SCRIPT_NAME}');"><i class="fa fa-arrow-left"></i> Cancel</button>
+
+               </div>
+            </div>
+            <i class="fa fa-edit"></i>
+            
+            <h3 class="box-title"> Editor</h3>
+
+         </div><!-- /.box-header -->
+         <!-- form start -->
+         <form id="fm-form" method="post" action="{$SCRIPT_NAME}" role="form">
+            <div class="box-body">
+
+               <div class="form-group">
+                  <label for="invoice_code" title="Invoice Code">Invoice Code*</label>
+                     <input class="form-control input-sm" name="invoice_code" id="invoice_code" type="text" value="{$invoice_code}"/>
+               </div>
+               <div class="form-group">
+                  <label for="invoice_date" title="Invoice Date">Invoice Date*</label>                 
+                                       <div class="input-group">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input  data-validation="required" name="invoice_date" id="invoice_date" value="{$invoice_date}"  type="text" class="form-control datepicker" data-inputmask="'alias': 'yyyy-mm-dd'" data-mask="">
+                                        </div>                 
+               </div>
+               <div class="form-group">
+                  <label for="customer_id" title="Customer">Customer</label>
+                  <select  class="form-control input-sm" name="customer_id" id="customer_id">
+                     <option value="0">Select One</option>
+                     
+                     {html_options options=$customer_id_list selected=$customer_id}
+                  </select>
+               </div>
+
+               <!-- <div class="form-group">
+                  <label for="customer_name" title="Customer Name">Customer Name</label>
+                     <input class="form-control input-sm" name="customer_name" id="customer_name" type="text" value="{$customer_name}"/>
+               </div>
+
+               <div class="form-group">
+                  <label for="customer_phone" title="Customer Phone">Customer Phone</label>
+                     <input class="form-control input-sm" name="customer_phone" id="customer_phone" type="text" value="{$customer_phone}"/>
+               </div> -->
+               
+                  
+               
+               
+               
+               
+               <table class="table table-striped"  >
+                     <tr></tr>
+                     <tr style="background-color: #4E5180; color: white; text-align: center;">
+                        <th style="width:70px; text-align: center;">ID</th>
+                        <th>Name</th>
+                        <th style="width:70px; text-align: center;">Unit Of Measure</th>
+                        <th>Sell Price</th>
+                        <th style="width:70px; text-align: center;">Quantity</th>
+                        <th style="width:70px; text-align: center;">Discount (%)</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                     </tr>
+                     <tr></tr>
+                     <tr style="background-color: #4E5180;">
+                        <td colspan="2">
+                           <select class="input-sm" name="product_id" id="product_id" style="width: 200px;" onchange="addProductReletedData()">
+                              <option value="">Select One</option>
+                              
+                              {html_options options=$product_id_list selected=$product_id}
+                           </select>
+                        </td>
+                        <td> 
+                           <input class="input-sm" name="unitOfMeasureId" id="unitOfMeasureId" type="text" value="" readonly/>
+                        </td>
+                        <td>
+                           <input class="input-sm" name="sellPriceId" id="sellPriceId" type="text" value="" readonly/>
+                        </td>
+                        <td>
+                           <input class="input-sm" name="quantityId" id="quantityId" type="text" onchange="priceUpdate();" value=""/>
+                        </td>
+                        <td>
+                           <input class="input-sm" name="discountId" id="discountId" type="text" onchange="priceUpdate();" value=""/>
+                        </td>
+                        <td>
+                           <input class="input-sm" name="priceId" id="priceId" type="text" value=""/>
+                        </td>
+                        <td>
+                           <button type="button" class="btn btn-info" onclick="addItem();">Add Product</button>
+                        </td>
+                     </tr>
+                     <tbody id="tbody"></tbody>
+               </table>
+               
+               <div class="form-group">
+                  <label for="total_price" title="Total Price">Total Price</label>
+
+
+                  
+                     <input class="form-control input-sm" name="total_price" id="total_price" type="text" value="{$total_price}"/>
+
+
+                  
+               </div>                          
+
+               <div class="form-group">
+                  <label for="payment_amount" title="Payment">Payment Tk.</label>
+
+
+                  
+                     <input class="form-control input-sm" name="payment_amount" id="payment_amount" type="text" onchange="dueAmount()" value="{$payment_amount}"/>
+
+
+                  
+               </div>
+
+               <div class="form-group">
+                  <label for="discount_amount" title="Discount">Discount Tk.</label>
+
+
+                  
+                     <input class="form-control input-sm" name="discount_amount" id="discount_amount" type="text" onchange="dueAmount()" value="{$discount_amount}"/>
+
+
+                  
+               </div>
+
+               <div class="form-group">
+                  <label for="deu_amount" title="Deu">Deu Tk.</label>
+
+
+                  
+                     <input class="form-control input-sm" name="deu_amount" id="deu_amount" type="text" value="{$deu_amount}"/>
+
+
+                  
+               </div>
+
+            </div>
+            <div class="box-footer">
+               <button type="reset" class="btn btn-success"><i class="fa fa-refresh"></i> Reset</button>
+               <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> Save</button>
+            </div>
+
+
+                           <input name="key_invoice_id" id="key_invoice_id" value="{$invoice_id}" type="hidden" />
+            
+               <input name="invoice_id" id="invoice_id" value="{$invoice_id}" type="hidden" />
+            
+            
+            
+            
+            
+            
+            
+            
+            
+      <input type="hidden" value="save" id="cmd" name="cmd">
+
+
+
+
+         </form>
+
+      </div><!-- /.box -->
+
+   </div><!--/.col (left) -->
+
+
+                        {if $help_text}
+                        <div class="col-md-4">
+                            <!-- Blue tile -->
+                            <div class="box box-solid bg-blue">
+                                <div class="box-header">
+                                    <h3 class="box-title">Note</h3>
+                                </div>
+                                <div class="box-body">
+
+                                    <p>
+                                      {$help_text|nl2br}
+                                    </p>
+                                </div><!-- /.box-body -->
+                            </div><!-- /.box -->
+                        </div>
+                        {/if}
+
+
+   {*
+   <div class="col-md-6">
+      <div class="box box-solid">
+         <div class="box-body">
+
+            <p class="text-light-blue">
+               "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
+            </p>
+
+         </div><!-- /.box-body -->
+      </div><!-- /.box -->
+   </div>
+   *}
+
+</div>
+
+{/if}
+{/if}
+
+{if !$cmd or $cmd eq "save"  or $cmd eq "delete" or $cmd eq "search"}
+
+
+<div class="row">
+   <div class="col-xs-12">
+
+
+      <div class="box box-info">
+         <div class="box-header">
+
+
+
+            <div class="pull-right box-tools">
+               <div class="btn-group">
+
+{*
+                  <button class="btn btn-sm btn-success pull-right" onclick="location.assign('{$SCRIPT_NAME}?cmd=edit');"><i class="fa fa-plus"></i> Add New</button>
+*}
+               </div>
+            </div>
+            <i class="fa fa-search"></i>
+
+            <h3 class="box-title">Search Filter</h3>
+
+         </div><!-- /.box-header -->
+
+
+         <div class="box-body table-responsive" >
+
+
+            <form id="fm-form" method="post" action="{$SCRIPT_NAME}" role="form">
+
+
+               <div class="row">
+
+
+                  <div class="col-sm-12 col-lg-3 col-md-6" >
+                     <div class="form-group">
+                        <label>Search</label>
+
+
+                        <div class="input-group">
+                           <input type="text"  class="form-control input-sm"  value="{$search_value}" name="search_value" id="search_value">
+                           <span class="input-group-btn">
+                              <button class="btn btn-info btn-flat" type="submit">
+                                 <i class="fa fa-search"></i>
+                                 {if !$search_value}
+                                 Search
+                                 {/if}
+                              </button>
+
+                              {if $search_value}
+
+                              <button class="btn btn-default btn-flat" type="button" onclick="window.location='{$SCRIPT_NAME}';">Clear</button>
+                              {/if}
+                           </span>
+                        </div>
+
+
+                     </div><!-- /.form group -->
+                  </div>
+<!--
+
+                  <div class="col-xs-6">
+                     <div class="form-group">
+                        <label>Date Period:</label>
+                        <div class="input-group">
+                           <div class="input-group-addon">
+                              <i class="fa fa-calendar"></i>
+                           </div>
+
+
+                           <input type="text" class="form-control pull-right daterangepicker_auto" id="reservation" name="reservation"  value="{$start_date|date_format:"%m/%d/%Y"} - {$end_date|date_format:"%m/%d/%Y"}" />
+                        </div>
+
+                     </div>
+                  </div>
+
+
+                  -->
+
+
+
+
+                  
+                                       
+                                       
+                                       
+                                       
+                                       
+                                       
+                                       
+                                       
+                                       
+
+
+                  <div class="col-xs-2">
+                     <div class="form-group">
+                        <label>&nbsp;</label>
+
+
+                        <br>
+
+                        <button type="submit" class="btn btn-success"><i class="fa fa-find"></i>GO..</button>
+
+
+
+                     </div><!-- /.form group -->
+                  </div>
+
+
+               </div>
+
+
+               <input type="hidden" name="cmd" id="cmd" value="search">
+            </form>
+
+
+         </div>
+
+      </div>
+   </div>
+</div>
+
+
+
+
+
+<div class="row">
+   <div class="col-xs-12">
+      <div class="box">
+         <div class="box-header">
+
+
+
+            <div class="pull-right box-tools">
+               <div class="btn-group">
+
+                  
+                  <button class="btn btn-sm btn-success" onclick="location.assign('{$SCRIPT_NAME}');"><i class="fa fa-refresh"></i></button>
+                  <button class="btn btn-sm btn-success pull-right" onclick="location.assign('{$SCRIPT_NAME}?cmd=edit');"><i class="fa fa-plus"></i> Add New</button>
+                  
+               </div>
+            </div>
+            <i class="fa fa-list-alt"></i>
+
+            <h3 class="box-title"> List</h3>
+
+         </div><!-- /.box-header -->
+
+
+         <div class="box-body table-responsive" id="data_table_default_holder" style="display:none;">
+
+
+            <table id="data_table_default" class="table table-bordered table-striped responsive nowrap"  aria-describedby="data_table_default_info">
+               <thead>
+                  <tr class="tbl_header_small">
+
+                                                                                                         <th>Invoice Code</th>
+                                                                                                         <th>Date</th>
+                                                                                                                              <th>Customer</th>
+                                                                                                                              <th>Total Price</th>
+                                                                                    <th>Payment</th>
+                                                                                    <th>Discount</th>
+                                                                                    <th>Deu</th>
+
+                                                               <th style="text-align:center;width:100px;">Action</th>
+
+                  </tr>
+               </thead>
+               <tbody>
+                  {foreach from=$list item=item key=key}
+                  <tr class="{cycle values="odd_row,even_row"}">
+                                                                                                         <td>{$item->invoice_code}</td>
+                                                                                                         <td>{$item->invoice_date}</td>
+                                                                                                                              <td>{$item->customer_name}</td>
+                                                                                                                              <td>{$item->total_price}</td>
+                                                                                    <td>{$item->payment_amount}</td>
+                                                                                    <td>{$item->discount_amount}</td>
+                                                                                    <td>{$item->deu_amount}</td>
+                                                               <td style="text-align:center;">
+
+                        <nobr>
+
+                           <a  class="btn btn-primary btn-xs" onclick="openWindowExtnd('{$SCRIPT_NAME}?cmd=view&invoice_id={$item->invoice_id}',900,600);return false;">Invoice</a>
+
+
+                           <!-- {if $permission.update}
+                           <a class="btn btn-primary btn-xs" href="{$SCRIPT_NAME}?cmd=edit&invoice_id={$item->invoice_id}">Edit</a>
+                           {else}
+                           <span title="Sorry! You have not sufficient privilege" style="color:#888;">Edit</span>
+                           {/if}
+                           {if $permission.delete}
+                           <a class="btn btn-warning btn-xs" href="{$SCRIPT_NAME}?cmd=delete&invoice_id={$item->invoice_id}" onclick="return confirm('Are you sure to delete this record!');">Delete</a>
+                           {else}
+                           <span title="Sorry! You have not sufficient privilege" style="color:#888;">Delete</span>
+                           {/if} -->
+                        </nobr>
+                     </td>
+                  </tr>
+                  {/foreach}
+               </tbody>
+            </table>
+
+
+
+         </div><!-- /.box-body -->
+      </div><!-- /.box -->
+   </div>
+</div>
+{/if}
+
+
+
+
+
+

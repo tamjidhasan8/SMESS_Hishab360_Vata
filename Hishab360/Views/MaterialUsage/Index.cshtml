@@ -1,0 +1,127 @@
+﻿@model IEnumerable<Hishab360.DTO.Entity.PurchaseItem_Entity>
+@{
+    ViewData["Title"] = "Daily Material Usage";
+    ViewData["Caption"] = "Daily Material Usage";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .form-control {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .table td, .table th {
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+
+    .dataTables_filter input {
+        height: 30px;
+        font-size: 0.85rem;
+    }
+
+    .compact-form .form-control {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+    }
+
+    .compact-form .form-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .compact-form .row > [class*='col-'] {
+        margin-bottom: 0.4rem;
+    }
+    /* Make input boxes thinner and compact */
+    .compact-form .form-control {
+        font-size: 0.72rem; /* Smaller font */
+        padding: 0.2rem 0.35rem; /* Less vertical padding */
+        height: 28px; /* Explicitly set height */
+        line-height: 1.2;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 28px !important;
+        padding: 2px 6px;
+        font-size: 0.8rem;
+    }
+
+    .select2-selection__rendered {
+        line-height: 24px !important;
+    }
+
+    .select2-selection__arrow {
+        height: 26px !important;
+    }
+
+</style>
+<br />
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table id="itemTable" class="table table-bordered table-striped">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Material Name</th>
+                        <th>Type</th>
+                        <th>UOM</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model)
+                    {
+                        <tr data-id="@i.item_id"
+                            data-name="@i.item_name"
+                            data-type="@i.type"
+                            data-uom="@i.uom"
+                            data-stock="@i.stock">
+                            <td>@i.item_name</td>
+                            <td>@i.type</td>
+                            <td>@i.uom</td>
+                            <td>@i.stock</td>
+                            <td>
+                                <div class="btn-group btn-group-sm flex-wrap" role="group" style="gap: 3px;">
+                                    @* <a href="#" class="text-warning btn btn-outline-info edit-btn"><i class="fa fa-edit"></i> Edit</a> *@
+                                    <a asp-action="Details" asp-route-id="@i.item_id"
+                                       class="btn btn-outline-primary">
+                                        <i class="bi bi-bag-check"></i>Store Wise Stock Info
+                                    </a>
+                                    <a asp-action="DailyUse" asp-route-id="@i.item_id"
+                                       class="btn btn-outline-success btn-sm fw-bold special-sales-btn">
+                                        <i class="bi bi-pencil-square"></i> Daily Use
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<br />
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#itemTable').DataTable({ pageLength: 10, lengthChange: false });
+
+            
+        });
+    </script>
+}

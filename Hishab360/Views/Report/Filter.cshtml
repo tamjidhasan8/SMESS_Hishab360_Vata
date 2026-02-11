@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Generate Expense/Usage Report";
+    ViewData["Caption"] = "Generate Expense/Usage Report";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+    DateTime? selectedStartDate = ViewData["SelectedStartDate"] as DateTime?;
+    DateTime? selectedEndDate = ViewData["SelectedEndDate"] as DateTime?;
+    string selectedReportType = ViewData["SelectedReportType"] as string;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .modal-content {
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+        background: #007bff;
+        color: #fff;
+    }
+    .modal-title {
+        font-weight: 600;
+    }
+    .btn-primary {
+        border-radius: 6px;
+    }
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+    .form-group label {
+        font-weight: 500;
+    }
+</style>
+
+<!-- Modal -->
+<div class="modal fade" id="expenseFilterModal" tabindex="-1" role="dialog" aria-labelledby="expenseFilterLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <form method="post" asp-action="GenerateReport" asp-controller="Report">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="expenseFilterLabel">Filter Expense/Usage Report</h5>
+                    <button type="button" class="close text-white" id="closeModalBtn" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Start Date -->
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="startDate" class="form-control"
+                               value="@(selectedStartDate?.ToString("yyyy-MM-dd") ?? "")" required />
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" name="endDate" class="form-control"
+                               value="@(selectedEndDate?.ToString("yyyy-MM-dd") ?? "")" required />
+                    </div>
+
+                    <!-- Report Type -->
+                    <div class="form-group">
+                        <label>Select Report Type</label>
+                        <select name="reportType" class="form-control select2" required>
+                            <option value="">--Select--</option>
+                            <option value="DailyMaterial" selected="@(selectedReportType == "DailyMaterial" ? "selected" : null)">Daily Material Usage</option>
+                            <option value="DailyExpense" selected="@(selectedReportType == "DailyExpense" ? "selected" : null)">Daily Expense</option>
+                            <option value="HajiraExpense" selected="@(selectedReportType == "HajiraExpense" ? "selected" : null)">Hajira Expense</option>
+                            <option value="GovtExpense" selected="@(selectedReportType == "GovtExpense" ? "selected" : null)">Govt Expense</option>
+                            <option value="ProductionExpense" selected="@(selectedReportType == "ProductionExpense" ? "selected" : null)">Production Expense</option>
+                            <option value="EmployeeSalary" selected="@(selectedReportType == "EmployeeSalary" ? "selected" : null)">Employee Salary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#expenseFilterModal').modal({ backdrop: 'static', keyboard: false }).modal('show');
+            $('.select2').select2({ placeholder: "Select...", allowClear: true, width: '100%' });
+
+            $('#cancelBtn, #closeModalBtn').on('click', function () {
+                window.location.href = '@Url.Action("Inventory", "Report")';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,171 @@
+﻿@using Hishab360.DTO.Entity
+@{
+    ViewData["Title"] = "Season Wise Purchase Filter";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+    var seasons = ViewData["Seasons"] as List<Season_Entity>;
+    var stores = ViewData["Stores"] as List<Store_Entity>;
+    var items = ViewData["Items"] as List<PurchaseItem_Entity>;
+    var suppliers = ViewData["Suppliers"] as List<Supplier_Entity>;
+
+    var selectedSeasonId = ViewData["SelectedSeasonId"]?.ToString();
+    var selectedStoreId = ViewData["SelectedStoreId"]?.ToString();
+    var selectedItemId = ViewData["SelectedItemId"]?.ToString();
+    var selectedSupplierId = ViewData["SelectedSupplierId"]?.ToString();
+
+    DateTime? selectedStartDate = ViewData["SelectedStartDate"] as DateTime?;
+    DateTime? selectedEndDate = ViewData["SelectedEndDate"] as DateTime?;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .modal-content {
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+        background: #007bff;
+        color: #fff;
+    }
+
+    .modal-title {
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        border-radius: 6px;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 38px;
+        padding: 6px 12px;
+    }
+
+    .form-group label {
+        font-weight: 500;
+    }
+</style>
+
+<!-- Modal -->
+<div class="modal fade" id="seasonFilterModal" tabindex="-1" role="dialog" aria-labelledby="seasonFilterLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <form method="get" asp-action="SeasonWisePurchaseReport">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seasonFilterLabel">Filter Season Wise Purchase Report</h5>
+                    <button type="button" class="close text-white" id="closeModalBtn" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Season -->
+                        <div class="form-group col-md-6">
+                            <label>Season</label>
+                            <select class="form-control select2" name="seasonId">
+                                <option value="">-- All --</option>
+                                @foreach (var s in seasons)
+                                {
+                                    var value = s.season_id.ToString();
+                                    <option value="@value" selected="@(selectedSeasonId == value ? "selected" : null)">
+                                        @s.season_name
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Store -->
+                        <div class="form-group col-md-6">
+                            <label>Store</label>
+                            <select class="form-control select2" name="storeId">
+                                <option value="">-- All --</option>
+                                @foreach (var s in stores)
+                                {
+                                    var value = s.id.ToString();
+                                    <option value="@value" selected="@(selectedStoreId == value ? "selected" : null)">
+                                        @s.store_name
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Item -->
+                        <div class="form-group col-md-6">
+                            <label>Item</label>
+                            <select class="form-control select2" name="itemId">
+                                <option value="">-- All --</option>
+                                @foreach (var i in items)
+                                {
+                                    var value = i.item_id.ToString();
+                                    <option value="@value" selected="@(selectedItemId == value ? "selected" : null)">
+                                        @i.item_name
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Supplier -->
+                        <div class="form-group col-md-6">
+                            <label>Supplier</label>
+                            <select class="form-control select2" name="supplierId">
+                                <option value="">-- All --</option>
+                                @foreach (var sp in suppliers)
+                                {
+                                    var value = sp.id.ToString();
+                                    <option value="@value" selected="@(selectedSupplierId == value ? "selected" : null)">
+                                        @sp.details
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Start Date -->
+                        <div class="form-group col-md-6">
+                            <label>Start Date</label>
+                            <input type="date" class="form-control" name="startDate"
+                                   value="@(selectedStartDate?.ToString("yyyy-MM-dd") ?? "")" />
+                        </div>
+
+                        <!-- End Date -->
+                        <div class="form-group col-md-6">
+                            <label>End Date</label>
+                            <input type="date" class="form-control" name="endDate"
+                                   value="@(selectedEndDate?.ToString("yyyy-MM-dd") ?? "")" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#seasonFilterModal').modal({ backdrop: 'static', keyboard: false }).modal('show');
+            $('.select2').select2({ placeholder: "Select...", allowClear: true, width: '100%' });
+
+            $('#cancelBtn, #closeModalBtn').on('click', function () {
+                window.location.href = '@Url.Action("Inventory", "Report")';
+            });
+        });
+    </script>
+}

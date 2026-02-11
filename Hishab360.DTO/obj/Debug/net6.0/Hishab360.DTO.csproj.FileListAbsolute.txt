@@ -1,0 +1,56 @@
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.deps.json
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.GeneratedMSBuildEditorConfig.editorconfig
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfoInputs.cache
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfo.cs
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.csproj.CoreCompileInputs.cache
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.sourcelink.json
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\refint\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS Hishab360\hisab360\Hishab360.DTO\obj\Debug\net6.0\ref\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.deps.json
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.GeneratedMSBuildEditorConfig.editorconfig
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfoInputs.cache
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfo.cs
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.csproj.CoreCompileInputs.cache
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\refint\Hishab360.DTO.dll
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS Hishab360 V2\Hishab360.DTO\obj\Debug\net6.0\ref\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.deps.json
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.GeneratedMSBuildEditorConfig.editorconfig
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfoInputs.cache
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfo.cs
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.csproj.CoreCompileInputs.cache
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\refint\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS\SMESS Hishab360 V2 Without EMI\Hishab360.DTO\obj\Debug\net6.0\ref\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.deps.json
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.GeneratedMSBuildEditorConfig.editorconfig
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfoInputs.cache
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfo.cs
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.csproj.CoreCompileInputs.cache
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\refint\Hishab360.DTO.dll
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.pdb
+E:\Personal\Work\SMESS\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\ref\Hishab360.DTO.dll
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.deps.json
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.dll
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\bin\Debug\net6.0\Hishab360.DTO.pdb
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.GeneratedMSBuildEditorConfig.editorconfig
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfoInputs.cache
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.AssemblyInfo.cs
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.csproj.CoreCompileInputs.cache
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.dll
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\refint\Hishab360.DTO.dll
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\Hishab360.DTO.pdb
+F:\SMESS Ofice Work\SMESS Hishab360_Vata\Hishab360.DTO\obj\Debug\net6.0\ref\Hishab360.DTO.dll

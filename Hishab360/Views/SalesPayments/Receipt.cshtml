@@ -1,0 +1,134 @@
+﻿@*Automatic Generated View by Istiak AI*@
+@model Hishab360.DTO.Entity.SalesPayments_Entity
+@using Hishab360.Web.Models
+@{
+    ViewData["Title"] = "Money Receipt";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    DateTime CurrDate = DateTime.Now;
+}
+<style>
+    .receipt-wrapper {
+        background: #fff;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+        font-size: 13px;
+    }
+
+    .receipt-header h5 {
+        color: #007bff;
+        font-weight: 600;
+    }
+
+    .receipt-info small {
+        display: block;
+        line-height: 1.4;
+    }
+
+    .summary-box {
+        max-width: 300px;
+        margin-left: auto;
+        font-size: 14px;
+    }
+
+    .signature-box {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 60px;
+    }
+
+    .sign {
+        text-align: center;
+        width: 220px;
+    }
+
+    .sign-line {
+        border-top: 1px solid #333;
+        margin-top: 50px;
+    }
+
+    .media print {
+        .no-print
+
+    {
+        display: none !important;
+    }
+
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="receipt-wrapper" id="receiptContent">
+        <div class="row receipt-info mb-4">
+            <div class="col-md-4">
+                <strong>Received From</strong>
+                <small>@ViewBag.Customer</small>
+                <small>Payment Method: @Model.payment_method</small>
+                <small>Payment Ref: @Model.payment_reference</small>
+            </div>
+            <div class="col-md-4">
+                <h5>@Html.Raw(ViewBag.company.name?.Replace("\n", "<br/>"))</h5>
+                <div class="meta">
+                    Address: @ViewBag.company.address_one,<br /> @ViewBag.company.address_two ·<br /> Mobile: @ViewBag.company.phone
+                </div>
+                <div class="divider"></div>
+            </div>
+            <div class="col-md-4 text-end">
+                <h5>Money Receipt</h5>
+                <small>Date: @CurrDate.ToString("MMMM dd, yyyy")</small>
+                <small>Sales No: @ViewBag.Sales</small>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <p class="mt-1"><strong>Remarks:</strong> @Model.notes</p>
+            </div>
+            <div class="col-md-6">
+                <div class="summary-box">
+                    <div class="row">
+                        <div class="col-6 text-end"><strong>Received Amount:</strong></div>
+                        <div class="col-6 text-end"><strong>@Model.payment_amount.ToString("0,0.00") BDT</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center my-4">
+            <img src="~/images/paid.png" style="width:150px;height:80px;" />
+        </div>
+
+        <div class="signature-box">
+            <div class="sign">
+                <div class="sign-line"></div>
+                <p>Customer Signature</p>
+            </div>
+            <div class="sign">
+                <div class="sign-line"></div>
+                <p>Authorized Signature</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-print text-center mt-4">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+        <button class="btn btn-success" onclick="downloadReceiptPDF()">📄 Download PDF</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadReceiptPDF() {
+            const element = document.getElementById("receiptContent");
+            var receiptNo = '@Model.sales_id';
+            html2pdf().set({
+                margin: 0.5,
+                filename: 'Receipt_' + receiptNo + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 4 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            }).from(element).save();
+        }
+    </script>
+}

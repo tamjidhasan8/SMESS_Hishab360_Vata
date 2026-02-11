@@ -1,0 +1,251 @@
+﻿@* Strongly typed view *@
+@model Hishab360.Web.Controllers.ReportResultVM
+
+@{
+    ViewData["Title"] = "Report Result";
+    ViewData["Caption"] = "Report Result";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+    var reportType = Model.ReportType;
+    var startDate = Model.StartDate.Value.ToString("yyyy-MM-dd");
+    var endDate = Model.EndDate.Value.ToString("yyyy-MM-dd");
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+
+<br />
+<div class="row">
+    <div class="col-md-1"></div>
+    <div class="col-md-10">
+        <div class="card shadow-lg rounded-lg">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-md-12 d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 text-dark">
+                            Report: <span class="text-primary">@reportType</span>
+                        </h4>
+                        <div>
+                            <a class="btn btn-light" onclick="ExportPdf()">
+                                <i class="far fa-file-pdf text-danger"></i> Export to Pdf
+                            </a>&nbsp;
+                            <a class="btn btn-light" onclick="exportToExcel()">
+                                <i class="far fa-file-excel text-success"></i> Export to Excel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-muted mb-0">
+                    Date Range: <strong>@startDate</strong> to <strong>@endDate</strong>
+                </p>
+            </div>
+
+            <div id="contentToPrint" class="card-body p-4">
+                <div class="table-responsive">
+                    @if (reportType == "DailyMaterial")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Purchase Item</th>
+                                    <th>Store</th>
+                                    <th>Season</th>
+                                    <th class="text-right">Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.DailyMaterials ?? new List<Hishab360.DTO.Entity.DailyMaterialUsage_Entity>())
+                                {
+                                    <tr>
+                                        <td>@item.use_date?.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.PurchaseItem?.item_name</td>
+                                        <td>@item.Store?.store_name</td>
+                                        <td>@item.Season?.season_name</td>
+                                        <td class="text-right">@item.use_quantity</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (reportType == "DailyExpense")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Expense No</th>
+                                    <th>Details</th>
+                                    <th class="text-right">Amount</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.DailyExpenses ?? new List<Hishab360.DTO.Entity.DailyExpense_Entity>())
+                                {
+                                    <tr>
+                                        <td>@item.expense_date?.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.expense_no</td>
+                                        <td>@item.expense_details</td>
+                                        <td class="text-right">@item.total_amount</td>
+                                        <td>@item.notes</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (reportType == "HajiraExpense")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Total Person</th>
+                                    <th>Details</th>
+                                    <th class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.HajiraExpenses ?? new List<Hishab360.DTO.Entity.HajiraExpense_Entity>())
+                                {
+                                    <tr>
+                                        <td>@item.expense_date?.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.total_person</td>
+                                        <td>@item.expense_details</td>
+                                        <td class="text-right">@item.total_amount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (reportType == "GovtExpense")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Details</th>
+                                    <th class="text-right">Amount</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.GovtExpenses ?? new List<Hishab360.DTO.Entity.GovtExpense_Entity>())
+                                {
+                                    <tr>
+                                        <td>@item.expense_date?.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.expense_details</td>
+                                        <td class="text-right">@item.total_amount</td>
+                                        <td>@item.notes</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (reportType == "ProductionExpense")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>UOM</th>
+                                    <th class="text-right">Unit Price</th>
+                                    <th class="text-right">Qty</th>
+                                    <th class="text-right">Amount</th>
+                                    <th class="text-right">Paid</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.ProductionExpenses ?? new List<Hishab360.DTO.Entity.ProductionExpense_Entity>())
+                                {
+                                    <tr>
+                                        <td>@item.expense_name</td>
+                                        <td>@item.expense_category</td>
+                                        <td>@item.uom</td>
+                                        <td class="text-right">@item.unit_price</td>
+                                        <td class="text-right">@item.quantity</td>
+                                        <td class="text-right">@item.amount</td>
+                                        <td class="text-right">@item.paid</td>
+                                        <td>@item.remarks</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (reportType == "EmployeeSalary")
+                    {
+                        <table id="mytable" class="table table-bordered table-hover">
+                            <thead class="bg-primary text-white text-center">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th class="text-right">Salary</th>
+                                    <th>Attend</th>
+                                    <th class="text-right">Payable</th>
+                                    <th class="text-right">Paid</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var emp in Model.Employees ?? new List<Hishab360.DTO.Entity.Employee_Entity>())
+                                {
+                                    <tr>
+                                        <td>@emp.name</td>
+                                        <td>@emp.designation</td>
+                                        <td class="text-right">@emp.salary</td>
+                                        <td>@emp.attend</td>
+                                        <td class="text-right">@emp.payable</td>
+                                        <td class="text-right">@emp.paid</td>
+                                        <td>@emp.status</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="alert alert-warning">No data found for selected report type.</p>
+                    }
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <a asp-action="Filter" class="btn btn-secondary">🔙 Back to Report Filter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1"></div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#mytable').DataTable();
+        });
+
+        function ExportPdf() {
+            var element = document.getElementById('contentToPrint');
+            var opt = {
+                margin: 2,
+                filename: 'ReportResult.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 5 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function exportToExcel() {
+            var table = document.getElementById("mytable");
+            var wb = XLSX.utils.table_to_book(table);
+            XLSX.writeFile(wb, "ReportResult.xlsx");
+        }
+    </script>
+}
